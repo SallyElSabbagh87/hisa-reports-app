@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="HisaTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#721a14</item>
+        <item name="android:navigationBarColor">#f6f2ec</item>
+        <item name="android:windowBackground">#f6f2ec</item>
+        <item name="android:colorPrimary">#721a14</item>
+        <item name="android:colorAccent">#721a14</item>
+    </style>
+</resources>

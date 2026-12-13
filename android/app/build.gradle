@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hisa.reportsapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.hisa.reportsapp'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            // The signing key is made fresh on GitHub's build machine and is never saved in this repository.
+            storeFile file(System.getenv('HISA_KEYSTORE') ?: 'missing.jks')
+            storePassword System.getenv('HISA_KEY_PASS') ?: ''
+            keyAlias 'hisa'
+            keyPassword System.getenv('HISA_KEY_PASS') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
