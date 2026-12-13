@@ -1,5 +1,5 @@
 // Keeps only the app's own small shell on the phone; the reports always load fresh.
-var CACHE = 'hisa-shell-v2';
+var CACHE = 'hisa-shell-v3';
 var SHELL = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));
