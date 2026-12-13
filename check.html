@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>API check</title><pre id="o">checking...</pre>
+<script>
+var U='https://script.google.com/macros/s/AKfycbxd_Xs_NOTr-vONN9vY-4ZnGqucUjkK6P14zJk0WO0Q2_ZKATklyzgLsWuYtdG4Ynwo/exec';
+function t(fn,args){return fetch(U,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.text()}).then(function(x){return fn+': '+x.slice(0,200)}).catch(function(e){return fn+': FETCH ERROR '+e.message})}
+Promise.all([t('teacherWeek',['bad-token']),t('setupSheet',[])]).then(function(a){document.getElementById('o').textContent=a.join('\n')});
+</script>
